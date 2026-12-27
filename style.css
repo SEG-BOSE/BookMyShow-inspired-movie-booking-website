@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+:root{--red:#E31837;--ink:#222432;--grey:#f3f4f6;--line:#e2e3e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--grey);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.2}
+.wrap{max-width:1180px;margin:auto;padding:16px}
+header{background:#fff;box-shadow:0 2px 8px #0001}
+.top{display:flex;gap:16px;align-items:center;max-width:1180px;margin:auto;padding:12px 16px}
+.logo{font-size:24px;font-weight:800}
+.logo b{background:var(--red);color:#fff;border-radius:6px;padding:0 5px;margin:0 2px}
+.search{flex:1}
+.search>summary{border:1px solid var(--line);border-radius:6px;padding:7px 12px;color:#667}
+.search,.city{position:relative}
+summary{cursor:pointer}
+.search>div,.city>div{position:absolute;z-index:5;top:110%;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:200px;box-shadow:0 8px 24px #0002}
+.search>div{left:0}
+.search input{width:100%;padding:9px}
+.search a,.city label{display:block;padding:6px;cursor:pointer}
+.city label:hover,nav a:hover,footer a:hover{color:var(--red)}
+nav{display:flex;justify-content:space-between;gap:24px;padding:9px max(16px,calc((100% - 1148px)/2));border-top:1px solid var(--line);overflow-x:auto}
+nav div{display:flex;gap:20px;white-space:nowrap}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer;margin:6px 6px 6px 0;text-align:center;transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.alt{background:var(--ink)}.light{background:#fff;color:var(--red)}
+.page{display:none;min-height:60vh;scroll-margin-top:20px}
+#home,.page:target{display:block}
+.page:target~#home{display:none}
+.hero{display:flex;gap:18px;align-items:center;justify-content:center;padding:40px max(20px,calc((100% - 1140px)/2));background:linear-gradient(115deg,#8d0c22,var(--red) 55%,#3b1030);color:#fff}
+.hero>div:first-child{flex:1}
+.hero h1{font-size:clamp(30px,5vw,54px);margin:0;font-weight:800}
+.hero .poster{width:165px;flex:none;box-shadow:0 18px 30px #0006;rotate:-5deg}
+.hero .poster+.poster{rotate:3deg;margin-left:-40px}
+.row{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.row>.card{flex:0 0 210px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin:12px 0}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #0001;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 22px #0002}
+.info{padding:12px}.info h3{margin:0}.info p{margin:3px 0}.info .btn{display:block;margin-right:0}
+.tag{font-size:12px;color:#176b3a;background:#e3f5e9;border-radius:4px;padding:2px 7px}
+.poster{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;background:radial-gradient(circle at 70% 25%,hsl(var(--h) 90% 70%) 0 18%,transparent 19%),linear-gradient(170deg,hsl(var(--h) 65% 42%),hsl(var(--h) 60% 10%))}
+.p1{background:repeating-linear-gradient(125deg,#fff1 0 12px,transparent 12px 34px),linear-gradient(hsl(var(--h) 70% 45%),hsl(var(--h) 60% 12%))}
+.p2{background:radial-gradient(ellipse at 50% 110%,hsl(var(--h) 90% 60%),transparent 65%),hsl(var(--h) 45% 14%)}
+.poster i{font-size:64px;font-style:normal;margin:auto;text-align:center}
+.poster b{font-size:23px;line-height:1.05;font-weight:800}
+.tile>i{display:block;text-align:center;font-size:56px;font-style:normal;padding:28px;background:linear-gradient(135deg,hsl(var(--h) 75% 80%),hsl(var(--h) 65% 55%))}
+.banner{display:flex;gap:32px;align-items:center;padding:32px max(20px,calc((100% - 1140px)/2));color:#fff;background:linear-gradient(90deg,#14151f,hsl(var(--h) 55% 28%))}
+.banner .poster{width:240px;flex:none;border-radius:12px}
+.banner p{margin:4px 0}
+.trailer{aspect-ratio:16/9;max-width:640px;background:var(--ink);color:#fff;border-radius:12px;display:grid;place-content:center;text-align:center;font-size:40px}
+.trailer span{font-size:14px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.chip{display:inline-block;border:1px solid var(--red);color:var(--red);background:#fff;border-radius:8px;padding:7px 14px;margin:4px;cursor:pointer}
+.sr:checked+.chip{background:var(--red);color:#fff}
+.sr:focus-visible+*{outline:3px solid #1769e0}
+.dates{display:flex;overflow-x:auto;white-space:nowrap}
+.theatre,.box,details:not(.search):not(.city){background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.info details{box-shadow:none!important;padding:6px 0!important}
+.times{color:#176b3a;word-spacing:4px}
+.note{background:#fff5d6;border-left:4px solid #e9a800;padding:9px 12px}
+.next,.v,.c1,.c2,.pd{display:none}
+.scroll{overflow-x:auto;background:#fff;border-radius:12px;padding:20px}
+.hall{width:max-content;margin:auto;text-align:center}
+.screen{border-top:6px solid #9bb8e8;border-radius:50%/20px 20px 0 0;padding:12px;margin-bottom:12px;color:#778}
+.srow{display:flex;gap:6px;margin:6px;align-items:center}.srow>span{width:20px}
+.seat{width:30px;height:28px;font-size:12px;line-height:28px;border-radius:6px 6px 3px 3px;background:#1d8a4b;color:#fff;cursor:pointer}
+.seat:nth-of-type(6){margin-right:24px}
+.sr:checked+.seat{background:#1769e0}
+.sr:disabled+.seat{background:#b7b9c0;cursor:not-allowed}
+.legend em{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 6px 0 12px;background:#1d8a4b}
+.legend .b{background:#1769e0}.legend .x{background:#b7b9c0}
+.food{display:flex;flex-direction:column;align-items:center;padding:18px;cursor:pointer;border:2px solid transparent}
+.food i{font-size:54px;font-style:normal}
+.sr:checked+.food{border-color:var(--red);background:#fff0f2}
+.sr:checked+.food::after{content:"✓ Added";color:var(--red)}
+body:has([id^=f]:checked) .nofood{display:none}
+body:has(.srow input:checked) .none{display:none}
+body:has(#cp1:checked) .c1,body:has(#cp2:checked) .c2{display:block}
+.sr:checked+.chip+.pd{display:block}
+dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:7px 0}
+dd{margin:0;text-align:right}
+.ticket{display:flex;gap:24px;background:#fff;border-radius:16px;padding:22px;border-top:8px solid var(--red)}
+.ticket>div:last-child{flex:1}.ticket .poster{width:190px;border-radius:10px}
+.qr{width:120px;height:120px;border:8px solid #fff;outline:2px solid #000;margin-top:12px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0/22px 22px}
+.gift{background:linear-gradient(130deg,var(--red),#6d1747);color:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.gift span{font-size:34px;font-weight:800}
+.filter:has(#lg1:checked) .card:not(.Tamil),.filter:has(#lg2:checked) .card:not(.Telugu),.filter:has(#lg3:checked) .card:not(.English){display:none}
+footer{background:#2b2d3b;color:#cfd0d8;margin-top:32px;padding:12px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cols a{display:block}
+footer p{text-align:center;font-size:13px}
+@media(max-width:800px){.top{flex-wrap:wrap}.search{order:5;flex-basis:100%}.city{margin-left:auto}.hero{flex-wrap:wrap}.hero>div:first-child{flex-basis:100%}.hero .poster{width:28vw}.banner,.ticket{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.row>.card{flex-basis:165px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.cols{grid-template-columns:1fr}.poster b{font-size:18px}}
+@media print{header,footer,details,.note{display:none!important}.ticket{print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Selection display rules */
+body:has(#A1:checked) .sA1{display:inline}
+body:has(#A2:checked) .sA2{display:inline}
+body:has(#A3:checked) .sA3{display:inline}
+body:has(#A4:checked) .sA4{display:inline}
+body:has(#A5:checked) .sA5{display:inline}
+body:has(#A6:checked) .sA6{display:inline}
+body:has(#A7:checked) .sA7{display:inline}
+body:has(#A9:checked) .sA9{display:inline}
+body:has(#A10:checked) .sA10{display:inline}
+body:has(#A11:checked) .sA11{display:inline}
+body:has(#A12:checked) .sA12{display:inline}
+body:has(#B1:checked) .sB1{display:inline}
+body:has(#B2:checked) .sB2{display:inline}
+body:has(#B3:checked) .sB3{display:inline}
+body:has(#B4:checked) .sB4{display:inline}
+body:has(#B5:checked) .sB5{display:inline}
+body:has(#B6:checked) .sB6{display:inline}
+body:has(#B7:checked) .sB7{display:inline}
+body:has(#B8:checked) .sB8{display:inline}
+body:has(#B9:checked) .sB9{display:inline}
+body:has(#B10:checked) .sB10{display:inline}
+body:has(#B12:checked) .sB12{display:inline}
+body:has(#C1:checked) .sC1{display:inline}
+body:has(#C2:checked) .sC2{display:inline}
+body:has(#C4:checked) .sC4{display:inline}
+body:has(#C5:checked) .sC5{display:inline}
+body:has(#C6:checked) .sC6{display:inline}
+body:has(#C7:checked) .sC7{display:inline}
+body:has(#C8:checked) .sC8{display:inline}
+body:has(#C9:checked) .sC9{display:inline}
+body:has(#C10:checked) .sC10{display:inline}
+body:has(#C11:checked) .sC11{display:inline}
+body:has(#C12:checked) .sC12{display:inline}
+body:has(#D1:checked) .sD1{display:inline}
+body:has(#D2:checked) .sD2{display:inline}
+body:has(#D3:checked) .sD3{display:inline}
+body:has(#D4:checked) .sD4{display:inline}
+body:has(#D5:checked) .sD5{display:inline}
+body:has(#D7:checked) .sD7{display:inline}
+body:has(#D8:checked) .sD8{display:inline}
+body:has(#D9:checked) .sD9{display:inline}
+body:has(#D10:checked) .sD10{display:inline}
+body:has(#D11:checked) .sD11{display:inline}
+body:has(#D12:checked) .sD12{display:inline}
+body:has(#E1:checked) .sE1{display:inline}
+body:has(#E2:checked) .sE2{display:inline}
+body:has(#E3:checked) .sE3{display:inline}
+body:has(#E4:checked) .sE4{display:inline}
+body:has(#E5:checked) .sE5{display:inline}
+body:has(#E6:checked) .sE6{display:inline}
+body:has(#E7:checked) .sE7{display:inline}
+body:has(#E8:checked) .sE8{display:inline}
+body:has(#E10:checked) .sE10{display:inline}
+body:has(#E11:checked) .sE11{display:inline}
+body:has(#E12:checked) .sE12{display:inline}
+body:has(#F2:checked) .sF2{display:inline}
+body:has(#F3:checked) .sF3{display:inline}
+body:has(#F4:checked) .sF4{display:inline}
+body:has(#F5:checked) .sF5{display:inline}
+body:has(#F6:checked) .sF6{display:inline}
+body:has(#F7:checked) .sF7{display:inline}
+body:has(#F8:checked) .sF8{display:inline}
+body:has(#F9:checked) .sF9{display:inline}
+body:has(#F10:checked) .sF10{display:inline}
+body:has(#F11:checked) .sF11{display:inline}
+body:has(#G1:checked) .sG1{display:inline}
+body:has(#G2:checked) .sG2{display:inline}
+body:has(#G3:checked) .sG3{display:inline}
+body:has(#G5:checked) .sG5{display:inline}
+body:has(#G6:checked) .sG6{display:inline}
+body:has(#G7:checked) .sG7{display:inline}
+body:has(#G8:checked) .sG8{display:inline}
+body:has(#G9:checked) .sG9{display:inline}
+body:has(#G10:checked) .sG10{display:inline}
+body:has(#G11:checked) .sG11{display:inline}
+body:has(#G12:checked) .sG12{display:inline}
+body:has(#H1:checked) .sH1{display:inline}
+body:has(#H2:checked) .sH2{display:inline}
+body:has(#H3:checked) .sH3{display:inline}
+body:has(#H4:checked) .sH4{display:inline}
+body:has(#H5:checked) .sH5{display:inline}
+body:has(#H6:checked) .sH6{display:inline}
+body:has(#H8:checked) .sH8{display:inline}
+body:has(#H9:checked) .sH9{display:inline}
+body:has(#H10:checked) .sH10{display:inline}
+body:has(#H11:checked) .sH11{display:inline}
+body:has(#H12:checked) .sH12{display:inline}
+body:has(#I1:checked) .sI1{display:inline}
+body:has(#I2:checked) .sI2{display:inline}
+body:has(#I3:checked) .sI3{display:inline}
+body:has(#I4:checked) .sI4{display:inline}
+body:has(#I5:checked) .sI5{display:inline}
+body:has(#I6:checked) .sI6{display:inline}
+body:has(#I7:checked) .sI7{display:inline}
+body:has(#I8:checked) .sI8{display:inline}
+body:has(#I9:checked) .sI9{display:inline}
+body:has(#I11:checked) .sI11{display:inline}
+body:has(#I12:checked) .sI12{display:inline}
+body:has(#J1:checked) .sJ1{display:inline}
+body:has(#J3:checked) .sJ3{display:inline}
+body:has(#J4:checked) .sJ4{display:inline}
+body:has(#J5:checked) .sJ5{display:inline}
+body:has(#J6:checked) .sJ6{display:inline}
+body:has(#J7:checked) .sJ7{display:inline}
+body:has(#J8:checked) .sJ8{display:inline}
+body:has(#J9:checked) .sJ9{display:inline}
+body:has(#J10:checked) .sJ10{display:inline}
+body:has(#J11:checked) .sJ11{display:inline}
+body:has(#J12:checked) .sJ12{display:inline}
+body:has(#f0:checked) .vf0{display:inline}
+body:has(#f1:checked) .vf1{display:inline}
+body:has(#f2:checked) .vf2{display:inline}
+body:has(#f3:checked) .vf3{display:inline}
+body:has(#f4:checked) .vf4{display:inline}
+body:has(#mv0:checked) .vmv0{display:inline}
+body:has(#mv1:checked) .vmv1{display:inline}
+body:has(#mv2:checked) .vmv2{display:inline}
+body:has(#mv3:checked) .vmv3{display:inline}
+body:has(#mv4:checked) .vmv4{display:inline}
+body:has(#mv5:checked) .vmv5{display:inline}
+body:has(#mv6:checked) .vmv6{display:inline}
+body:has(#mv7:checked) .vmv7{display:inline}
+body:has(#mv8:checked) .vmv8{display:inline}
+body:has(#mv9:checked) .vmv9{display:inline}
+body:has(#mv10:checked) .vmv10{display:inline}
+body:has(#mv11:checked) .vmv11{display:inline}
+body:has(#th0:checked) .vth0{display:inline}
+body:has(#th1:checked) .vth1{display:inline}
+body:has(#th2:checked) .vth2{display:inline}
+body:has(#th3:checked) .vth3{display:inline}
+body:has(#th4:checked) .vth4{display:inline}
+body:has(#ci0:checked) .vci0{display:inline}
+body:has(#ci1:checked) .vci1{display:inline}
+body:has(#ci2:checked) .vci2{display:inline}
+body:has(#ci3:checked) .vci3{display:inline}
+body:has(#ci4:checked) .vci4{display:inline}
+body:has(#ci5:checked) .vci5{display:inline}
+body:has(#ci6:checked) .vci6{display:inline}
+body:has(#ci7:checked) .vci7{display:inline}
+body:has(#dt0:checked) .vdt0{display:inline}
+body:has(#dt1:checked) .vdt1{display:inline}
+body:has(#dt2:checked) .vdt2{display:inline}
+body:has(#dt3:checked) .vdt3{display:inline}
+body:has(#dt4:checked) .vdt4{display:inline}
+body:has(#dt5:checked) .vdt5{display:inline}
+body:has(#dt6:checked) .vdt6{display:inline}
+body:has(#tm0:checked) .vtm0{display:inline}
+body:has(#tm1:checked) .vtm1{display:inline}
+body:has(#tm2:checked) .vtm2{display:inline}
+body:has(#tm3:checked) .vtm3{display:inline}
+body:has(#tm4:checked) .vtm4{display:inline}
+body:has(#mv0:checked) .next0{display:inline}
+body:has(#mv1:checked) .next1{display:inline}
+body:has(#mv2:checked) .next2{display:inline}
+body:has(#mv4:checked) .next4{display:inline}
+body:has(#mv5:checked) .next5{display:inline}
+body:has(#mv6:checked) .next6{display:inline}
+body:has(#mv8:checked) .next8{display:inline}
+body:has(#mv9:checked) .next9{display:inline}
+body:has(#mv10:checked) .next10{display:inline}
